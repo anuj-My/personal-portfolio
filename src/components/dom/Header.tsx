@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import Wordmark from "@/components/ui/Wordmark";
+import { Logo } from "@/components/ui/Logo";
 
 const links = [
   { href: "/#work", label: "Projects" },
@@ -43,9 +43,16 @@ export default function Header() {
 
   return (
     <header ref={root} className="fixed inset-x-0 top-4 z-40 px-4">
+      {/* progressive blur across the top of the screen: content scrolling under the header softens
+          into it (three layers, each blurrier and masked shorter, so the edge has no line) */}
+      <div aria-hidden className="header-blur pointer-events-none absolute inset-x-0 -top-4 -z-10 h-28">
+        <span />
+        <span />
+        <span />
+      </div>
       <div className="header-drop glass mx-auto flex h-14 max-w-[900px] items-center justify-between gap-4 rounded-full pr-1.5 pl-5">
-        <Link href="/" aria-label="anujbuilds.dev, home" className="text-[17px]">
-          <Wordmark />
+        <Link href="/" aria-label="anujbuilds.dev, home" className="py-2">
+          <Logo className="h-[15px]" />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1">
           <ul className="hidden items-center md:flex">

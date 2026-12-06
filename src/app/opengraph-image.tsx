@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 import { clash } from "./_og/font";
+import { WordmarkSvg } from "./_og/mark";
 
 export const alt = "Anuj Maurya, web developer. Websites people remember.";
 export const size = { width: 1200, height: 630 };
@@ -24,11 +25,8 @@ export default async function Image() {
           fontFamily: "Clash",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", fontSize: 30 }}>
-          <div style={{ display: "flex" }}>
-            anuj<span style={{ color: "#c4a8ff" }}>builds</span>
-            <span style={{ color: "#9c9890" }}>.dev</span>
-          </div>
+        <div style={{ display: "flex" }}>
+          <WordmarkSvg height={26} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 128, lineHeight: 0.92, letterSpacing: -2 }}>
           <span>WEBSITES</span>

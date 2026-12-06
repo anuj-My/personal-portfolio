@@ -1,24 +1,13 @@
 /*
  * ANUJBUILDS drawn as custom letters for the footer (after the Atmos footer), filled with a lilac
  * tint that fades down into the footer glow. Decorative: the brand name is in the page text elsewhere.
- * Variants are genuinely different letter designs; compare them on the temporary /wordmark page.
+ * Variants are genuinely different letter designs; compare them in archive/app/wordmark. The letters themselves live in lib/monoline.
  */
 
-export type Letter = { w: number; d: string };
+export type { Letter } from "@/lib/monoline";
 
-/** Squared monoline with cut corners (100-unit cap height, strokes centred 9 units in). */
-export const SQUARE: Letter[] = [
-  { w: 80, d: "M9,91 V35 L35,9 H71 V91 M9,58 H71" }, // A
-  { w: 80, d: "M9,91 V9 L71,91 V9" }, // N
-  { w: 80, d: "M9,9 V77 L23,91 H57 L71,77 V9" }, // U
-  { w: 70, d: "M9,64 V77 L23,91 H47 L61,77 V9" }, // J
-  { w: 80, d: "M9,91 V9 H55 L69,23 V36 L59,50 L71,62 V77 L57,91 H9 Z M18,50 H59" }, // B
-  { w: 80, d: "M9,9 V77 L23,91 H57 L71,77 V9" }, // U
-  { w: 18, d: "M9,9 V91" }, // I
-  { w: 72, d: "M9,9 V91 H72" }, // L
-  { w: 80, d: "M9,9 V91 H51 L71,71 V29 L51,9 Z" }, // D
-  { w: 80, d: "M72,9 H23 L9,23 V36 L23,50 H57 L71,64 V77 L57,91 H8" }, // S
-];
+export { SQUARE } from "@/lib/monoline";
+import { SQUARE, type Letter } from "@/lib/monoline";
 
 /** Soft geometric: true arcs and bowls instead of cut corners. */
 const ARCH: Letter[] = [

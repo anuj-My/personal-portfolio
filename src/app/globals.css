@@ -236,12 +236,32 @@ html[data-scene] .dust-shimmer {
   visibility: hidden;
 }
 
+/* Blurred band behind the header (dom/Header) */
+.header-blur {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--ground) 70%, transparent), transparent);
+}
+.header-blur > span {
+  position: absolute;
+  inset: 0;
+}
+.header-blur > span:nth-child(1) {
+  backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+}
+.header-blur > span:nth-child(2) {
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 75%);
+}
+.header-blur > span:nth-child(3) {
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 50%);
+}
+
 /* Glass surface (header, journey cards) */
 @utility glass {
   background: color-mix(in oklab, var(--surface) 55%, transparent);
   border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
   backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
   box-shadow:
     inset 0 1px 0 color-mix(in oklab, white 18%, transparent),
     0 10px 40px -18px rgb(0 0 0 / 0.35);
