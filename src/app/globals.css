@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+/* =====================================================================
+ * ANUJBUILDS — DESIGN TOKENS
+ * Palette from a study of Awwwards 3D sites (docs/references.md).
+ *
+ * DARK THEME ONLY (decided 2026-12-06). Flood sections (ice, peach,
+ * acid, lilac) still use ink text.
+ *
+ * Contrast (WCAG): fg 16.1 · fg-soft 10.4 · muted 6.7 · brand 9.6
+ * Ink on lilac 9.6 · ice 14.1 · peach 11.6 · acid 17.1.
+ * ===================================================================== */
+
+:root {
+  color-scheme: dark;
+  --ground: #0e0e0d;       /* warm black, not blue-black */
+  --surface: #161614;
+  --raised: #1f1e1b;
+  --line: #2b2a27;
+  --line-strong: #423f3a;
+  --fg: #eceae4;
+  --fg-soft: #bebab2;
+  --muted: #9c9890;
+  --brand: #c4a8ff;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+}
+
+/* `static`: emit every variable even if no class uses it (SectionColors reads --color-ice etc. from JS) */
+@theme static {
+  /* ---------- Fixed colours (same in both themes) ---------- */
+  --color-ink: #0e0e0d;
+  --color-paper: #eceae4;
+
+  --color-lilac: #c4a8ff;        /* brand fill: 3D object, Work, hover */
+  --color-lilac-soft: #e4d9ff;   /* tags (ink text) */
+  --color-lilac-deep: #5a3db5;
+
+  --color-acid: #e3ff3b;         /* purple's opposite: one loud moment; Contact flood */
+
+  /* Section colours: each owns one section and floods its background */
+  --color-ice: #9ee7ff;          /* Services */
+  --color-peach: #ffb89a;        /* Process */
+
+  /* Always-dark band (footer on the light theme) */
+  --color-night: #0e0e0d;
+  --color-night-raised: #1a1a18;
+  --color-night-line: #2b2a27;
+  --color-night-fg: #eceae4;
+  --color-night-muted: #9c9890;
+
+  /* 3D studio backdrop (Scene.tsx Environment) */
+  --color-studio: #e7e4de;
+}
+
+@theme {
+
+  /* ---------- Type: Syne (display) + DM Sans (body) ---------- */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-clash), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-giga: clamp(3rem, 1rem + 6.6vw, 8.5rem);
+  --text-giga--line-height: 0.9;
+  --text-mega: clamp(2.6rem, 1rem + 5vw, 6.5rem);
+  --text-mega--line-height: 0.95;
+  --text-hero: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+  --text-hero--line-height: 1.02;
+  --text-h2: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --text-h2--line-height: 1.05;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.55;
+  --text-copy: 1.0625rem;
+  --text-copy--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  /* ---------- Shape and depth ---------- */
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --shadow-card: 0 1px 2px rgb(14 14 13 / 0.05), 0 16px 40px -20px rgb(14 14 13 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(14 14 13 / 0.06), 0 28px 60px -24px rgb(14 14 13 / 0.28);
+
+  /* ---------- Motion ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --gutter: clamp(20px, 4vw, 64px);
+}
+
+/* Page container */
+@utility container-site {
+  width: min(100% - 2 * var(--gutter), 1200px);
+  margin-inline: auto;
+}
+
+/* Background on <html> only: a body background would paint over the fixed canvas (z-index -1).
+ * --page-bg is set by SectionColors while a coloured section is on screen. */
+html {
+  background: var(--page-bg, var(--ground));
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+}
+
+/* Atmosphere (after the Atmos reference): a deep-lilac horizon glow rising from the bottom of the
+ * screen, behind the canvas (z -1) and the acid Contact card (z -10). Single hue fading to the ground. */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 50% 125%, var(--color-lilac-deep) 0%, color-mix(in oklab, var(--color-lilac-deep) 55%, transparent) 38%, transparent 76%),
+    radial-gradient(70% 38% at 50% 115%, color-mix(in oklab, var(--color-lilac) 55%, transparent) 0%, transparent 72%);
+}
+
+::selection {
+  background: var(--color-lilac);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+/* Inside coloured sections the theme's brand colour may not contrast: use ink */
+[data-bg] :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Hero intro, in CSS so it starts at first paint (it is the page's largest text) */
+@keyframes hero-rise {
+  from {
+    transform: translateY(115%) rotate(5deg);
+  }
+}
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.hero-char {
+  animation: hero-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards; /* backwards: once done, the hover may move the letter */
+  animation-delay: calc(0.1s + var(--i, 0) * 0.025s);
+}
+/* starts at 0.01, not 0: browsers skip fully transparent text when timing the first big paint */
+@keyframes hero-soft-up {
+  from {
+    opacity: 0.01;
+    transform: translateY(24px);
+  }
+}
+@keyframes header-drop {
+  from {
+    transform: translateY(-160%);
+  }
+}
+.header-drop {
+  animation: header-drop 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+/* headline hover: --p (set per letter by Hero) fades the fill out and draws an outline in */
+.hero-char {
+  color: color-mix(in oklab, currentColor calc((1 - var(--p, 0)) * 100%), transparent);
+  -webkit-text-stroke: calc(var(--p, 0) * 2px) var(--hero-stroke, var(--color-lilac));
+  transform: translate(calc(var(--x, 0) * 1px), calc(var(--y, 0) * 1px)) rotate(calc(var(--r, 0) * 1deg)) scale(calc(1 + var(--p, 0) * 0.1));
+  transform-origin: 50% 80%;
+}
+.hl-3 .hero-char {
+  --hero-stroke: var(--color-fg);
+}
+.hero-fade {
+  animation: hero-soft-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+.hero-fade + .hero-fade {
+  animation-delay: 0.45s;
+}
+.hero-cue {
+  animation: hero-fade-up 0.8s ease-out 0.9s both;
+}
+
+/* Dust shimmer where the avatar will form, until the 3D takes over (dom/home/DustShimmer) */
+@keyframes dust-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate(0, 0) scale(0.7);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(var(--drift, 0), calc(var(--drift, 0) * -0.6)) scale(1);
+  }
+}
+.dust-dot {
+  animation: dust-twinkle 3s ease-in-out infinite;
+  box-shadow: 0 0 6px var(--color-lilac);
+}
+.dust-shimmer {
+  transition: opacity 1.4s ease;
+}
+html[data-scene] .dust-shimmer {
+  opacity: 0;
+}
+
+/* Intro-animated elements: hidden until GSAP reveals them (noscript fallback in layout) */
+.js-reveal {
+  visibility: hidden;
+}
+
+/* Glass surface (header, journey cards) */
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
+  border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 18%, transparent),
+    0 10px 40px -18px rgb(0 0 0 / 0.35);
+}
+
+/* Infinite marquee (two copies of the row inside a w-max track) */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+@utility animate-marquee-reverse {
+  animation: marquee 44s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation-play-state: paused !important;
+  }
+  .js-reveal {
+    visibility: visible !important;
+  }
+  .dust-dot {
+    animation: none !important;
+    opacity: 0.35;
+  }
+  .hero-char,
+  .header-drop,
+  .hero-fade,
+  .hero-cue {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Work card carousel autoplay bar */
+@keyframes carousel-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Clash Display has narrow word spaces at heavy weights: open them a touch */
+.font-display {
+  word-spacing: 0.07em;
+}
